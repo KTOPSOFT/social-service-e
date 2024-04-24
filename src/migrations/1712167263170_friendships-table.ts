@@ -16,6 +16,18 @@ export async function up(pgm: MigrationBuilder): Promise<void> {
     address_requested: {
       type: PgType.VARCHAR,
       notNull: true
+    },
+    is_active: {
+      type: PgType.BOOLEAN,
+      default: false
+    },
+    created_at: {
+      type: PgType.TIMESTAMP,
+      default: pgm.func('now()')
+    },
+    updated_at: {
+      type: PgType.TIMESTAMP,
+      default: pgm.func('now()')
     }
   })
 }
