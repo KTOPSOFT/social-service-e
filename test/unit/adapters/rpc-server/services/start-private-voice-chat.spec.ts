@@ -73,9 +73,9 @@ describe('when starting a private voice chat', () => {
         }
       )
 
-      expect(result.response?.$case).toBe('forbiddenRequest')
-      if (result.response?.$case === 'forbiddenRequest') {
-        expect(result.response.forbiddenRequest.message).toBe(
+      expect(result.response?.$case).toBe('forbiddenError')
+      if (result.response?.$case === 'forbiddenError') {
+        expect(result.response.forbiddenError.message).toBe(
           'The callee or the caller are not accepting voice calls from users that are not friends'
         )
       }
@@ -98,9 +98,9 @@ describe('when starting a private voice chat', () => {
         }
       )
 
-      expect(result.response?.$case).toBe('invalidRequest')
-      if (result.response?.$case === 'invalidRequest') {
-        expect(result.response.invalidRequest.message).toBe('One of the users is busy calling someone else')
+      expect(result.response?.$case).toBe('conflictingError')
+      if (result.response?.$case === 'conflictingError') {
+        expect(result.response.conflictingError.message).toBe('One of the users is busy calling someone else')
       }
     })
   })
@@ -121,9 +121,9 @@ describe('when starting a private voice chat', () => {
         }
       )
 
-      expect(result.response?.$case).toBe('conflictingRequest')
-      if (result.response?.$case === 'conflictingRequest') {
-        expect(result.response.conflictingRequest.message).toBe(
+      expect(result.response?.$case).toBe('conflictingError')
+      if (result.response?.$case === 'conflictingError') {
+        expect(result.response.conflictingError.message).toBe(
           `One of the users is already in a voice chat: ${calleeAddress}`
         )
       }
